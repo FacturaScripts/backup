@@ -7,7 +7,17 @@
             "ordernum": 1,
             "controllers": "Backup",
             "visibility": true,
-            "idpublication": 1988
+            "idpublication": 1988,
+            "assets": {
+                "Assets/como-hacer-una-copia-de-seguridad/01-menu-copia-de-seguridad.png": {
+                    "url": "/MyFiles/2026/11/8638_forja_s5jxdpxvcy_01_menu_copia_de_seguridad.png?myft=312bced8fb26a41bda2c7393e76f4e6427d31981b7d3991ad49afe2ed86c1917",
+                    "sha256": "a9c71157bfe9915adc1f88eeacafba3a1c5d33ac9752459089967c953b496f6e"
+                },
+                "Assets/como-hacer-una-copia-de-seguridad/02-pestana-descargar.png": {
+                    "url": "/MyFiles/2026/11/8639_forja_jgiztwf3q3_02_pestana_descargar.png?myft=c61c6929d6b33c69dcbd4de896db9a6ef64fa3b618e50cd09f9c4def77f36d5c",
+                    "sha256": "476ec4a56224149c3131fe4016f085e2a5900b079af906773de0a7046c0635fa"
+                }
+            }
         },
         "copias-de-seguridad-automaticas.md": {
             "title": "Copias de seguridad automáticas",
@@ -16,7 +26,25 @@
             "ordernum": 2,
             "controllers": "Backup,EditSettings,ListFacturaCliente",
             "visibility": true,
-            "idpublication": 2127
+            "idpublication": 2127,
+            "assets": {
+                "Assets/copias-de-seguridad-automaticas/01-ajustes-en-el-panel-de-control.png": {
+                    "url": "/MyFiles/2026/11/8640_forja_judfw5u8ub_01_ajustes_en_el_panel_de_control.png?myft=dfd7c2cc01c3621b3b56ec2695429a8e3b2e06bec958cc2aee0f7225cd06de6e",
+                    "sha256": "c50f2ec0e93d86421898ccd54a9f93c2eab87b4e93b3dc6272fc5de31e429245"
+                },
+                "Assets/copias-de-seguridad-automaticas/02-frecuencia-mensual.png": {
+                    "url": "/MyFiles/2026/11/8641_forja_adpy8c4jdo_02_frecuencia_mensual.png?myft=c6d78cdc7cbf241587a6e86e8fee717fa74ebc8e10bf204eb034e3e754bcfe06",
+                    "sha256": "91f78a9f2028339709136f6ba64a8c3d6ef75088c93ece1880441b4ba5b4bb3d"
+                },
+                "Assets/copias-de-seguridad-automaticas/03-resumen-en-la-pantalla-copia-de-seguridad.png": {
+                    "url": "/MyFiles/2026/11/8642_forja_jjl88je5oh_03_resumen_en_la_pantalla_copia_de_seguridad.png?myft=993198bafc3da2ba7634e7c58cea8cb635f33b0b6e330f014eaf962f1a3c2acc",
+                    "sha256": "c337af22580f6582769dd654a1617d5681f0ba6f6f28c2400c3dae641205c3ee"
+                },
+                "Assets/copias-de-seguridad-automaticas/04-aviso-de-copia-antigua.png": {
+                    "url": "/MyFiles/2026/11/8643_forja_nz2xjr8shu_04_aviso_de_copia_antigua.png?myft=1141604add17d4fd2c0a9000096145a9fe90e8ea64a49e8981ff036ab5bb3b83",
+                    "sha256": "cd61d1743b9ea09fad404d9a3503271942c7941bc612ff7a4a63c164536d2143"
+                }
+            }
         },
         "migracion-de-datos-a-otro-pc-o-servidor.md": {
             "title": "Migración de datos a otro PC o servidor",
@@ -26,7 +54,25 @@
             "youtubeid": "ziT6Ry0lAt8",
             "controllers": "Backup",
             "visibility": true,
-            "idpublication": 1297
+            "idpublication": 1297,
+            "assets": {
+                "Assets/migracion-de-datos-a-otro-pc-o-servidor/01-descargar-las-copias.png": {
+                    "url": "/MyFiles/2026/11/8644_forja_c2htxz98mq_01_descargar_las_copias.png?myft=83bd99dd32fc481b5b2dfd3c9f29858ac545dda6f6a58f6b4f9ec5faf75929da",
+                    "sha256": "8df6772fbe709488ebff7c2f7f4e09560bf8f6ce18d03ad0fadda68a71c16581"
+                },
+                "Assets/migracion-de-datos-a-otro-pc-o-servidor/02-restaurar-la-base-de-datos.png": {
+                    "url": "/MyFiles/2026/11/8645_forja_kfya3yc7lo_02_restaurar_la_base_de_datos.png?myft=1d7c738ef5f69119937ea5c1d38bc8ad721458d3c863f957959634ca65ed7a79",
+                    "sha256": "cfb370afd9f13c9e66eff6b175b65763356389ac695782f7805a5f2eaea6233e"
+                },
+                "Assets/migracion-de-datos-a-otro-pc-o-servidor/03-acceso-del-administrador.png": {
+                    "url": "/MyFiles/2026/11/8646_forja_zek5pgof27_03_acceso_del_administrador.png?myft=2b7e82d21527adca8b82f5f2f99b86bc9ce3e592bec406a418ed760621c58658",
+                    "sha256": "7b8e95d8cc2e270a00bb4e7399e1c8d7adbadfd102a54bcfbe74f9b72b2465aa"
+                },
+                "Assets/migracion-de-datos-a-otro-pc-o-servidor/04-restaurar-los-archivos.png": {
+                    "url": "/MyFiles/2026/11/8647_forja_xpscybj9mh_04_restaurar_los_archivos.png?myft=34c5b9e948f1799771287718ac9b7408a0a943c0bf4b878026eba1cab5586064",
+                    "sha256": "d87705f6c0abed906ae1a384de94a0112ee515ec625359a5db9a89dcf12b70af"
+                }
+            }
         },
         "trabajos-programados-cron.md": {
             "title": "Trabajos programados (cron)",
