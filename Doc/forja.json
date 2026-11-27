@@ -1,0 +1,61 @@
+{
+    "User": {
+        "como-hacer-una-copia-de-seguridad.md": {
+            "title": "Cómo hacer una copia de seguridad",
+            "title_short": "Hacer una copia de seguridad",
+            "permalink": "como-hacer-una-copia-de-seguridad-de-facturascripts",
+            "ordernum": 1,
+            "controllers": "Backup",
+            "visibility": true,
+            "idpublication": 1988
+        },
+        "copias-de-seguridad-automaticas.md": {
+            "title": "Copias de seguridad automáticas",
+            "title_short": "Copias de seguridad automáticas",
+            "permalink": "copias-de-seguridad-automaticas",
+            "ordernum": 2,
+            "controllers": "Backup,EditSettings,ListFacturaCliente",
+            "visibility": true,
+            "idpublication": 2127
+        },
+        "migracion-de-datos-a-otro-pc-o-servidor.md": {
+            "title": "Migración de datos a otro PC o servidor",
+            "title_short": "Migración de datos a otro PC o servidor",
+            "permalink": "migracion-de-datos-a-otro-pc-o-servidor",
+            "ordernum": 3,
+            "youtubeid": "ziT6Ry0lAt8",
+            "controllers": "Backup",
+            "visibility": true,
+            "idpublication": 1297
+        },
+        "trabajos-programados-cron.md": {
+            "title": "Trabajos programados (cron)",
+            "title_short": "Trabajos programados (cron)",
+            "permalink": "trabajos-programados-cron",
+            "ordernum": 100,
+            "controllers": "EditSettings",
+            "visibility": true,
+            "idpublication": 4673
+        },
+        "error-open-basedir-restriction-in-effect.md": {
+            "title": "Error open_basedir restriction in effect",
+            "title_short": "Error open_basedir",
+            "permalink": "error-open-basedir-restriction-in-effect",
+            "ordernum": 101,
+            "controllers": "Backup",
+            "visibility": true,
+            "idpublication": 2473
+        },
+        "la-copia-de-seguridad-ocupa-mas-memoria-de-la-disponible.md": {
+            "title": "Copias de seguridad grandes: memoria, espacio y tamaño",
+            "title_short": "Copias de seguridad grandes",
+            "permalink": "la-copia-de-seguridad-ocupa-mas-memoria-de-la-disponible",
+            "ordernum": 101,
+            "keywords": "copia de seguridad,memoria PHP,memory_limit,tamaño,upload_max_filesize,backup",
+            "controllers": "Backup",
+            "visibility": true,
+            "idpublication": 2028
+        }
+    },
+    "Dev": {}
+}
