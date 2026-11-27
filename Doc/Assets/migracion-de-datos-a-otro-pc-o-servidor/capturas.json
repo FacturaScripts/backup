@@ -1,0 +1,118 @@
+{
+  "base_url": "https://facturascripts.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "Distribuciones Mediterráneo": "Mi Empresa",
+      "datos de FacturaScripts": "datos del programa"
+    }
+  },
+  "hide": [
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/migracion-de-datos-a-otro-pc-o-servidor",
+  "captures": [
+    {
+      "name": "01-descargar-las-copias",
+      "url": "Backup",
+      "highlight": [
+        {
+          "target": "text=Historial",
+          "label": "1"
+        }
+      ]
+    },
+    {
+      "name": "02-restaurar-la-base-de-datos",
+      "url": "Backup",
+      "steps": [
+        {
+          "click": "#restore-tab"
+        },
+        {
+          "wait": 900
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#restore-tab",
+          "label": "1"
+        },
+        {
+          "target": "#db_file",
+          "label": "2"
+        },
+        {
+          "target": "#admin_action_none",
+          "label": "3"
+        }
+      ]
+    },
+    {
+      "name": "03-acceso-del-administrador",
+      "url": "Backup",
+      "steps": [
+        {
+          "click": "#restore-tab"
+        },
+        {
+          "wait": 900
+        },
+        {
+          "click": "#admin_action_update"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#admin_action_update",
+          "label": "1"
+        },
+        {
+          "target": "#new_admin_password",
+          "label": "2"
+        },
+        {
+          "target": "#new_admin_password2",
+          "label": "3"
+        },
+        {
+          "target": "#disable_2fa",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "name": "04-restaurar-los-archivos",
+      "url": "Backup",
+      "steps": [
+        {
+          "click": "#restore-tab"
+        },
+        {
+          "wait": 900
+        },
+        {
+          "scroll_to": "#zip_file"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#zip_file",
+          "label": "1"
+        }
+      ],
+      "clip": [
+        "text=Restaurar archivos",
+        "#zip_file"
+      ]
+    }
+  ]
+}

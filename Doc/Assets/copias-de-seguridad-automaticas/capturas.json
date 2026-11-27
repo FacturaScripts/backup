@@ -1,0 +1,110 @@
+{
+  "base_url": "https://facturascripts.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "Distribuciones Mediterráneo": "Mi Empresa",
+      "datos de FacturaScripts": "datos del programa"
+    }
+  },
+  "hide": [
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/copias-de-seguridad-automaticas",
+  "captures": [
+    {
+      "name": "01-ajustes-en-el-panel-de-control",
+      "url": "EditSettings",
+      "steps": [
+        {
+          "click": "#SettingsBackup-tab"
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#SettingsBackup-tab",
+          "label": "1"
+        },
+        {
+          "target": "select[name=\"frequency\"]",
+          "label": "2"
+        },
+        {
+          "target": "select[name=\"weekly_day\"]",
+          "label": "3"
+        },
+        {
+          "target": "input[name=\"hour\"]",
+          "label": "4"
+        },
+        {
+          "target": "input[name=\"max_backups\"]",
+          "label": "5"
+        }
+      ]
+    },
+    {
+      "name": "02-frecuencia-mensual",
+      "url": "EditSettings",
+      "steps": [
+        {
+          "click": "#SettingsBackup-tab"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "select": "select[name=\"frequency\"]",
+          "value": "1 month"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "highlight": [
+        {
+          "target": "select[name=\"frequency\"]",
+          "label": "1"
+        },
+        {
+          "target": "input[name=\"monthly_day\"]",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "name": "03-resumen-en-la-pantalla-copia-de-seguridad",
+      "url": "Backup",
+      "steps": [
+        {
+          "click": "#settings-tab"
+        },
+        {
+          "wait": 900
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#settings-tab",
+          "label": "1"
+        },
+        {
+          "target": "text=Panel de control",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "name": "04-aviso-de-copia-antigua",
+      "url": "ListFacturaCliente"
+    }
+  ]
+}

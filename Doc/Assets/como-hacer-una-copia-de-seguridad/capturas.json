@@ -1,0 +1,67 @@
+{
+  "base_url": "https://facturascripts.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "Distribuciones Mediterráneo": "Mi Empresa",
+      "datos de FacturaScripts": "datos del programa"
+    }
+  },
+  "hide": [
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/como-hacer-una-copia-de-seguridad",
+  "captures": [
+    {
+      "name": "01-menu-copia-de-seguridad",
+      "url": "Dashboard",
+      "steps": [
+        {
+          "click": "text=Administrador"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "text=Administrador",
+          "label": "1"
+        },
+        {
+          "target": ".dropdown-menu.show >> text=Copia de seguridad",
+          "label": "2",
+          "arrow": "right"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        ".dropdown-menu.show"
+      ]
+    },
+    {
+      "name": "02-pestana-descargar",
+      "url": "Backup",
+      "highlight": [
+        {
+          "target": "#download-tab",
+          "label": "1"
+        },
+        {
+          "target": "text=Base de datos",
+          "label": "2"
+        },
+        {
+          "target": "text=Archivos",
+          "label": "3"
+        },
+        {
+          "target": "text=Historial",
+          "label": "4"
+        }
+      ]
+    }
+  ]
+}
