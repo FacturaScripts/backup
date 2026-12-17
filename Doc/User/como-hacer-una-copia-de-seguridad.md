@@ -14,7 +14,7 @@ El plugin Backup crea copias de seguridad de la base de datos y de los archivos 
 
 Se abre la pestaña **Descargar** (1). Hay dos botones, cada uno para un tipo de copia:
 
-- **Base de datos** (2): crea un archivo `.sql` con todos los datos.
+- **Base de datos** (2): crea un archivo `.sql` con todos los datos. Al principio del archivo anota la versión de FacturaScripts y de cada plugin activo, para que sepas qué versiones instalar si algún día restauras esa copia.
 - **Archivos** (3): crea un archivo `.zip` con la carpeta del programa. Incluye el núcleo, los plugins, la carpeta `MyFiles` y el archivo `config.php`. No incluye las propias copias, ni la caché, ni los archivos temporales.
 
 Cuando termina, el programa muestra **Archivo listo para descargar** y la copia aparece en el **Historial** (4).

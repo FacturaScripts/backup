@@ -7,7 +7,9 @@
 
 1. Crea la carpeta si falta (`backup-folder-create-error` si no puede). Usa `DataBase::type()`: solo `mysql` y
    `postgresql`; con otro motor registra `mysql-support-only` y devuelve `false` (`:103`).
-2. Cabecera (`dumpHeader`, `:407`): comentarios con nombre de la BD, motor, versión y fecha. En MySQL añade
+2. Cabecera (`dumpHeader`, `:409`): comentarios con nombre de la BD, motor, versión, fecha, versión del core (`-- Core:`)
+   y `-- Plugins:` con el nombre y la versión de cada plugin activo, separados por comas (sugerencia 4859), para saber con qué instalación
+   restaurar una copia antigua. En MySQL añade
    `SET NAMES <mysql_charset>` y `SET FOREIGN_KEY_CHECKS = 0`.
 3. Para cada tabla de `$db->getTables()`: estructura y datos.
    - **MySQL**: `DROP TABLE IF EXISTS` + `SHOW CREATE TABLE` (`mysqlTableStructure`, `:489`). Si es InnoDB y no trae
