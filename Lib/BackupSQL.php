@@ -20,6 +20,8 @@
 namespace FacturaScripts\Plugins\Backup\Lib;
 
 use FacturaScripts\Core\Base\DataBase;
+use FacturaScripts\Core\Kernel;
+use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Tools;
 use PDO;
 
@@ -409,7 +411,17 @@ class BackupSQL
         $header = '-- FacturaScripts SQL backup' . "\n"
             . '-- Database: ' . Tools::config('db_name') . "\n"
             . '-- Engine: ' . $type . ' (' . $db->version() . ')' . "\n"
-            . '-- Generated: ' . Tools::dateTime() . "\n\n";
+            . '-- Generated: ' . Tools::dateTime() . "\n"
+            . '-- Core: ' . Kernel::version() . "\n";
+
+        // versiones de los plugins activos, para saber con qué instalación restaurar la copia
+        $plugins = [];
+        foreach (Plugins::list(true) as $plugin) {
+            if ($plugin->enabled) {
+                $plugins[] = $plugin->name . ' ' . $plugin->version;
+            }
+        }
+        $header .= '-- Plugins: ' . implode(', ', $plugins) . "\n\n";
 
         if ($type === 'mysql') {
             // SET NAMES y desactivar comprobación de FK (sentencias sin privilegios especiales)

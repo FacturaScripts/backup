@@ -21,6 +21,8 @@ namespace FacturaScripts\Test\Plugins;
 
 use FacturaScripts\Core\Base\DataBase;
 use FacturaScripts\Core\Cache;
+use FacturaScripts\Core\Kernel;
+use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Model\Pais;
 use FacturaScripts\Plugins\Backup\Lib\BackupSQL;
@@ -207,6 +209,26 @@ final class BackupSQLTest extends TestCase
 
         $result = BackupSQL::generate('test');
         $this->assertTrue($result, 'BackupSQL ahora soporta PostgreSQL y debe generar la copia');
+    }
+
+    public function testGenerateWritesCoreAndPluginVersions(): void
+    {
+        $this->assertTrue(BackupSQL::generate('test'));
+
+        $folder = Tools::folder('MyFiles', 'Backups');
+        $newFiles = array_diff(glob($folder . DIRECTORY_SEPARATOR . '*.sql') ?: [], $this->filesBeforeTest);
+        $this->assertNotEmpty($newFiles, 'No se ha creado ningún archivo .sql');
+        $header = implode('', array_slice(file(reset($newFiles)), 0, 8));
+
+        $plugins = [];
+        foreach (Plugins::list(true) as $plugin) {
+            if ($plugin->enabled) {
+                $plugins[] = $plugin->name . ' ' . $plugin->version;
+            }
+        }
+        $this->assertContains('Backup ' . Plugins::get('Backup')->version, $plugins);
+        $this->assertStringContainsString("-- Core: " . Kernel::version() . "\n", $header);
+        $this->assertStringContainsString("-- Plugins: " . implode(', ', $plugins) . "\n", $header);
     }
 
     protected function setUp(): void
