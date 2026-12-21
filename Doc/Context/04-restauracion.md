@@ -7,7 +7,7 @@ archivos (`restore-files`). Ambas piden token de formulario y el permiso `allowI
 
 1. Recibe `db_file` por subida (`.sql` o `.sql.gz`; el `.gz` se descomprime con `unzipDatabase`, `:805`). La subida
    viene de la pestaña, no del historial: no se puede restaurar desde una copia guardada en `MyFiles/Backups`.
-2. `BackupSQL::fixSqlFile()` (`Lib/BackupSQL.php:41`) copia el SQL a `MyFiles/Tmp/restore-<uniqid>.sql`, añadiendo el
+2. `BackupSQL::fixSqlFile()` (`Lib/BackupSQL.php:43`) copia el SQL a `MyFiles/Tmp/restore-<uniqid>.sql`, añadiendo el
    `;` a las líneas `SET time_zone` y forzando `ROW_FORMAT=DYNAMIC` solo en la línea de opciones de tabla (empieza por
    `)`). Las líneas de datos no se tocan.
 3. `checkDbBackupCharset()` (`:148`) lee las primeras 1000 líneas, busca `CHARSET=utf8|utf8mb3|utf8mb4` y lo compara con
@@ -16,7 +16,7 @@ archivos (`restore-files`). Ambas piden token de formulario y el permiso `allowI
 4. Valida los campos de gestión del admin (ver abajo) antes de tocar la BD.
 5. **Borra todas las tablas** de la BD (`SET FOREIGN_KEY_CHECKS=0` en MySQL; `DROP TABLE ... CASCADE` en PostgreSQL) y
    cierra la conexión del core (`:621-631`).
-6. Abre una conexión PDO propia con los datos de `config.php` y llama a `BackupSQL::restore()` (`:167`).
+6. Abre una conexión PDO propia con los datos de `config.php` y llama a `BackupSQL::restore()` (`:169`).
 7. Si falla: muestra el error real (`backup-restore-error`), añade una pista si es «Row size too large», reconecta,
    limpia la caché y borra el temporal. Si va bien: `DbUpdater::rebuild()`, limpia caché, aplica la acción de admin,
    borra las cookies `fsNick` y `fsLogkey` y redirige a `login`.
@@ -25,7 +25,7 @@ archivos (`restore-files`). Ambas piden token de formulario y el permiso `allowI
 
 Importa en streaming (trozos de 64 KB; solo se guarda en memoria la sentencia en curso) con un troceado propio que
 respeta cadenas `'...'`, identificadores con acento grave y comentarios (`--`, `#`, `/* */`), y ejecuta cada sentencia
-con `PDO::exec`. Antes detecta si el volcado es UTF-8 válido (`isUtf8File`, `:362`); si no, asume latin1 (copias de la
+con `PDO::exec`. Antes detecta si el volcado es UTF-8 válido (`isUtf8File`, `:364`); si no, asume latin1 (copias de la
 librería antigua) y ajusta `SET NAMES` o `client_encoding`. En MySQL intenta desactivar `innodb_strict_mode` y las
 claves foráneas; en PostgreSQL pone `session_replication_role = 'replica'`. Cada ajuste ignora el fallo si faltan
 privilegios. El backslash solo es escape en MySQL.

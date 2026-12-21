@@ -36,7 +36,7 @@ código (no corregidos).
 
 | Dónde | Qué pasa |
 |---|---|
-| `Translation/es_ES.json:30` | `mysql-support-only` dice «Este plugin solamente funciona sobre MySQL», pero el plugin soporta MySQL y PostgreSQL (`Lib/BackupSQL.php:103` solo se alcanza con otro motor). Texto desfasado. |
+| `Translation/es_ES.json:30` | `mysql-support-only` dice «Este plugin solamente funciona sobre MySQL», pero el plugin soporta MySQL y PostgreSQL (`Lib/BackupSQL.php:105` solo se alcanza con otro motor). Texto desfasado. |
 | `Controller/Backup.php:371` | `getMemoryLimitMb()` ya no se usa desde que se eliminó `defaultChecks()` (`d0f494c`). Tampoco se usa la traducción `backup-memory-warning` (`Translation/es_ES.json:13`). |
 | `Extension/Controller/ListFacturaCliente.php:38` | Lee `Cache::get('latest-backup-date')` pero ningún código del plugin lo guarda; en la práctica cada carga del listado escanea `MyFiles/Backups`. |
 | `Extension/Controller/ListFacturaCliente.php:38` (aviso) | El texto del aviso `last-backup-more-30d` dice «Copias de seguridad» pero la opción del menú se llama **Copia de seguridad**. |
@@ -45,12 +45,12 @@ código (no corregidos).
 | `Cron.php:46-47` y `XMLView/SettingsBackup.xml` | `monthly_day` admite hasta 31 y se pasa a `CronJob::everyDay()`, que construye `date('Y-m-31')`. Por el código del core (`Core/Model/CronJob.php:181-184`), en meses de menos días parece que la fecha se desborda al mes siguiente; no está comprobado con una ejecución. |
 | `Cron.php:94-123` | `applyBackupLimit()` borra por extensión todos los `.sql` y `.zip` de `MyFiles/Backups` (no solo los de nombre válido) y también las copias hechas a mano. Se ejecuta aunque `createBackup()` haya fallado. |
 | `Cron.php:125-138` | Si la copia SQL falla no se hace la de archivos, pero el límite se aplica igualmente y puede borrar copias buenas sin sustituirlas. |
-| `Lib/BackupSQL.php:92-153` | `generate()` no captura excepciones: un fallo a mitad deja un `.sql` incompleto en la carpeta que el listado muestra como una copia válida. |
+| `Lib/BackupSQL.php:94-155` | `generate()` no captura excepciones: un fallo a mitad deja un `.sql` incompleto en la carpeta que el listado muestra como una copia válida. |
 | `Controller/Backup.php:287-298` | En `deleteBackupAction`, si se borra el `.sql` y el `.zip` no existe, se avisa de error pero el `.sql` ya está borrado. |
-| `Controller/Backup.php:98`, `:186`, `Lib/BackupSQL.php:186`, `:416` | El valor por defecto de `mysql_charset` es `utf8` en unos sitios y `utf8mb4` en otro (`restore()`). |
-| `Lib/BackupSQL.php:551-630` | En PostgreSQL no se vuelcan restricciones UNIQUE ni CHECK. Por el código, `DbUpdater::rebuild()` posterior (`Controller/Backup.php:664`) puede reconstruirlas desde las tablas XML, pero no está verificado. |
+| `Controller/Backup.php:98`, `:186`, `Lib/BackupSQL.php:188`, `:428` | El valor por defecto de `mysql_charset` es `utf8` en unos sitios y `utf8mb4` en otro (`restore()`). |
+| `Lib/BackupSQL.php:563-642` | En PostgreSQL no se vuelcan restricciones UNIQUE ni CHECK. Por el código, `DbUpdater::rebuild()` posterior (`Controller/Backup.php:664`) puede reconstruirlas desde las tablas XML, pero no está verificado. |
 | `Controller/Backup.php:495` | Comentario con errata («xip»); `:682` línea con espacios al final. Sin efecto. |
-| `Lib/BackupSQL.php:635-694` | La paginación con `OFFSET` sobre tablas grandes se hace más lenta a medida que avanza (deducción por el patrón; no medido). |
+| `Lib/BackupSQL.php:647-706` | La paginación con `OFFSET` sobre tablas grandes se hace más lenta a medida que avanza (deducción por el patrón; no medido). |
 
 ## Al cambiarlo
 
