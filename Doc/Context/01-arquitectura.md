@@ -1,6 +1,6 @@
 # Arquitectura
 
-Plugin `Backup` (versión 3.8, `min_version = 2026.1`, PHP 8.1, requiere la extensión `zip`). Crea, descarga y restaura
+Plugin `Backup` (versión 3.9, `min_version = 2026.1`, PHP 8.1, requiere la extensión `zip`). Crea, descarga y restaura
 copias de la base de datos (MySQL/MariaDB y PostgreSQL) y de los archivos de la instalación, y programa copias
 automáticas con el cron del core. No declara otros plugins en `require`.
 
