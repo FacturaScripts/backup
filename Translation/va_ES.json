@@ -48,6 +48,7 @@
     "restore-backup-p": "Si tens la còpia de seguretat de la teua base de dades, selecciona l'arxiu sql i preme restaurar",
     "restore-backup-warning": "restore-backup-warning",
     "restore-files": "Restaura arxius",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "Si tens la còpia de seguretat dels arxius, selecciona aquest arxiu zip i prem el botó restaurar.",
     "restore-no-admin-found": "No s'ha trobat cap usuari administrador a la base de dades restaurada.",
     "switch-db-charset": "Canviar codificació",

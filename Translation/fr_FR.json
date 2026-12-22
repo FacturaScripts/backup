@@ -48,6 +48,7 @@
     "restore-backup-p": "Si vous avez vos fichiers et votre base de données, vous pouvez restaurer les données de FacturaScripts. Sélectionnez les deux fichiers et cliquez sur le bouton Restaurer.",
     "restore-backup-warning": "Avertissement : la restauration des données de FacturaScripts revient à effectuer un retour dans le temps. Tout ce qui ne se trouve pas dans la sauvegarde sera effacé, autrement dit les factures que vous avez émises par la suite et qui ne se trouvent pas dans la copie seront perdues.",
     "restore-files": "Restaurar archivos",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "Si vous avez sauvegardé les fichiers, sélectionnez ce fichier zip et appuyez sur le bouton de restauration.",
     "restore-no-admin-found": "Aucun administrateur n'a été trouvé dans la base de données restaurée.",
     "switch-db-charset": "Modifier le codage",

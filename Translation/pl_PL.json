@@ -48,6 +48,7 @@
     "restore-backup-p": "Jeśli masz kopię zapasową swojej bazy danych, wybierz plik sql i kliknij przycisk przywróć.",
     "restore-backup-warning": "Ostrzeżenie: przywrócenie danych z FacturaScripts jest jak powrót do przeszłości. Usunięte zostaną wszystkie dane, które nie były w kopii zapasowej, co oznacza, że faktury, które zostały wystawione później, a nie są w kopii, zostaną utracone.",
     "restore-files": "Przywróć pliki",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "Jeśli masz kopię zapasową plików, wybierz ten plik zip i naciśnij przycisk przywróć.",
     "restore-no-admin-found": "W przywróconej bazie danych nie znaleziono użytkownika z uprawnieniami administratora.",
     "switch-db-charset": "Zmień kodowanie bazy danych",

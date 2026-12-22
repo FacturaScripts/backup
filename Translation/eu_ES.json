@@ -48,6 +48,7 @@
     "restore-backup-p": "Badakizu zure datu-basea eta fitxategiak, bertan gordetu dauden informazioa berreskuratu ahal izatea. Aukeratu bi fitxeroak eta egin klik leheneratu botoian.",
     "restore-backup-warning": "Abisua: FacturaScripts datuak berreskuratzea denboran atzera egitea da. Segurtasun kopian ez zegoen guztia ezabatuko da, hau da, gerora egin dituzun eta kopian ez dauden fakturak galduko dira.",
     "restore-files": "Fitxategiak berreskuratu.",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "Fitxategiak kopiatzeko artean, aukeratu zip fitxategia eta berreskuratzeko botoia sakatu.",
     "restore-no-admin-found": "Berreskuratuta dagoen datu-basean ez zen administratzaile-konturik aurkitu.",
     "switch-db-charset": "Karaktere-kodea aldatu",

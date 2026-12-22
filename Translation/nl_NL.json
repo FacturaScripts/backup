@@ -48,6 +48,7 @@
     "restore-backup-p": "Als je de back-up van je database hebt, selecteer je het sql-bestand en klik je op herstellen",
     "restore-backup-warning": "Waarschuwing: het herstellen van de gegevens van FacturaScripts is alsof je teruggaat in de tijd. Alles wat niet in de back-up stond, wordt verwijderd. Dat betekent dat facturen die je daarna hebt gemaakt en niet in de back-up staan, verloren gaan.",
     "restore-files": "Bestanden herstellen",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "Als u een back-up van de bestanden hebt, selecteert u dat zipbestand en klikt u op de knop Herstellen.",
     "restore-no-admin-found": "Er is geen administratorgebruiker gevonden in de herstelde database.",
     "switch-db-charset": "Codering wijzigen",

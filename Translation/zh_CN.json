@@ -48,6 +48,7 @@
     "restore-backup-p": "如果您有数据库备份，请选择 sql 文件并点击恢复",
     "restore-backup-warning": "警告：恢复 FacturaScripts 的数据就像回到过去。所有不在备份中的内容都将被删除，也就是说，备份之后开具且不在备份中的发票将会丢失。",
     "restore-files": "恢复文件",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "如果您有文件备份，请选择该 zip 文件并点击恢复按钮。",
     "restore-no-admin-found": "在恢复的数据库中未找到任何管理员用户。",
     "switch-db-charset": "更改编码",

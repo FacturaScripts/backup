@@ -48,6 +48,7 @@
     "restore-backup-p": "Veritabanınızın yedeği varsa, SQL dosyasını seçin ve geri yükle'ye tıklayın.",
     "restore-backup-warning": "Uyarı: FacturaScripts verilerini geri yüklemek, geçmişe dönmek gibidir. Yedekte olmayan her şey silinecek; yani sonrasında yaptığınız ve yedekte bulunmayan faturalar kaybolacaktır.",
     "restore-files": "Dosyaları geri yükle",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "Dosyaların yedeği varsa, o zip dosyasını seçin ve geri yükle butonuna basın.",
     "restore-no-admin-found": "Geri yüklenen veritabanında hiçbir yönetici kullanıcı bulunamadı.",
     "switch-db-charset": "Kodlamayı değiştir",

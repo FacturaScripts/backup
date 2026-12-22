@@ -48,6 +48,7 @@
     "restore-backup-p": "Pokud máte soubory s vaší databází a soubory, můžete obnovit data aplikace FacturaScripts. Vyberte oba soubory a stiskněte tlačítko Obnovit.",
     "restore-backup-warning": "Advertencia: restaurar los datos de FacturaScripts es como volver al pasado. Se eliminará todo lo que no estuviese en la copia de seguridad, es decir, las facturas que hayas realizado después y no estén en la copia, se perderán.",
     "restore-files": "Obnovit soubory",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "Pokud máte zálohu souborů, vyberte tento zip soubor a stiskněte tlačítko Obnovit.",
     "restore-no-admin-found": "V obnovené databázi nebyl nalezen žádný uživatel správce.",
     "switch-db-charset": "Změnit kódování DB",
