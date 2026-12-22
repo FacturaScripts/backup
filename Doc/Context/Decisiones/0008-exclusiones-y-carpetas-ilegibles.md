@@ -21,4 +21,6 @@ excluía por extensión.
 
 - La copia de archivos no es una copia exacta si hay carpetas ilegibles: se omiten sin error.
 - Todo lo demás entra, incluido `config.php`.
+- Al descomprimir el zip a mano en otro servidor falta `Dinamic` y toda la web da error 500: hay que abrir `/deploy` para
+  generarla (comprobado; está en `Doc/User/migracion-de-datos-a-otro-pc-o-servidor.md`).
 - Tests: `BackupFileUnreadableFoldersTest`, `BackupFileTest`.

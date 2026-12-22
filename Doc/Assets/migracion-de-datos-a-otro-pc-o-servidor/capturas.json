@@ -2,8 +2,8 @@
   "base_url": "https://facturascripts.localhost/",
   "login": true,
   "viewport": {
-    "width": 1280,
-    "height": 800,
+    "width": 1920,
+    "height": 1080,
     "scale": 1
   },
   "redact": {
@@ -25,6 +25,11 @@
           "target": "text=Historial",
           "label": "1"
         }
+      ],
+      "clip": [
+        "#download-tab",
+        "h1",
+        "#download .card:last-child"
       ]
     },
     {
@@ -51,6 +56,11 @@
           "target": "#admin_action_none",
           "label": "3"
         }
+      ],
+      "clip": [
+        "#download-tab",
+        "h1",
+        "#f_restore_db .card"
       ]
     },
     {
@@ -87,6 +97,11 @@
           "target": "#disable_2fa",
           "label": "4"
         }
+      ],
+      "clip": [
+        "#download-tab",
+        "h1",
+        "#f_restore_db .card"
       ]
     },
     {
@@ -110,8 +125,7 @@
         }
       ],
       "clip": [
-        "text=Restaurar archivos",
-        "#zip_file"
+        "#f_restore_files .card"
       ]
     }
   ]

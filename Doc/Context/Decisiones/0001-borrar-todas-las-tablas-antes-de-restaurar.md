@@ -11,7 +11,7 @@ commit es «Eliminamos todas las tablas antes de restaurar el backup».
 
 ## Decisión
 
-`restoreBackupAction` (`Controller/Backup.php:621-631`) elimina todas las tablas de `getTables()` y cierra la conexión
+`restoreBackupAction` (`Controller/Backup.php:633-643`) elimina todas las tablas de `getTables()` y cierra la conexión
 del core antes de importar. En MySQL pone `FOREIGN_KEY_CHECKS=0`; en PostgreSQL los `DROP TABLE` llevan `CASCADE` y
 los nombres van escapados (`00fc843`). Después se ejecuta `DbUpdater::rebuild()`.
 

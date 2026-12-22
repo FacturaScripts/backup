@@ -3,9 +3,9 @@
 Hay dos acciones independientes en la pestaña `restore`: restaurar la base de datos (`restore-backup`) y restaurar
 archivos (`restore-files`). Ambas piden token de formulario y el permiso `allowImport`.
 
-## Restaurar la base de datos (`restoreBackupAction`, `Controller/Backup.php:535`)
+## Restaurar la base de datos (`restoreBackupAction`, `Controller/Backup.php:547`)
 
-1. Recibe `db_file` por subida (`.sql` o `.sql.gz`; el `.gz` se descomprime con `unzipDatabase`, `:805`). La subida
+1. Recibe `db_file` por subida (`.sql` o `.sql.gz`; el `.gz` se descomprime con `unzipDatabase`, `:817`). La subida
    viene de la pestaña, no del historial: no se puede restaurar desde una copia guardada en `MyFiles/Backups`.
 2. `BackupSQL::fixSqlFile()` (`Lib/BackupSQL.php:43`) copia el SQL a `MyFiles/Tmp/restore-<uniqid>.sql`, añadiendo el
    `;` a las líneas `SET time_zone` y forzando `ROW_FORMAT=DYNAMIC` solo en la línea de opciones de tabla (empieza por
@@ -15,7 +15,7 @@ archivos (`restore-files`). Ambas piden token de formulario y el permiso `allowI
    Fixer. Sin `CHARSET=` (p. ej. un volcado de PostgreSQL) lo da por válido.
 4. Valida los campos de gestión del admin (ver abajo) antes de tocar la BD.
 5. **Borra todas las tablas** de la BD (`SET FOREIGN_KEY_CHECKS=0` en MySQL; `DROP TABLE ... CASCADE` en PostgreSQL) y
-   cierra la conexión del core (`:621-631`).
+   cierra la conexión del core (`:633-643`).
 6. Abre una conexión PDO propia con los datos de `config.php` y llama a `BackupSQL::restore()` (`:169`).
 7. Si falla: muestra el error real (`backup-restore-error`), añade una pista si es «Row size too large», reconecta,
    limpia la caché y borra el temporal. Si va bien: `DbUpdater::rebuild()`, limpia caché, aplica la acción de admin,
@@ -34,15 +34,22 @@ privilegios. El backslash solo es escape en MySQL.
 
 Opción `admin_action` (`none`, `update`, `create`): cambiar la contraseña del usuario `admin` (o el primer admin) con
 opción de desactivar el 2FA, o crear un administrador nuevo. Se exige coincidencia y una contraseña de al menos 8
-caracteres con letra y número (`:593`, `:614`). Ver [0005](Decisiones/0005-gestion-de-admin-al-restaurar.md).
+caracteres con letra y número (`:605`, `:626`). Ver [0005](Decisiones/0005-gestion-de-admin-al-restaurar.md).
 
-## Restaurar archivos (`restoreFilesFromZip`, `:705`)
+## Restaurar archivos (`restoreFilesFromZip`, `:717`)
 
-Extrae el zip en `MyFiles/Tmp/zip_backup` (lo vacía antes y lo borra si falla o al terminar) y `moveFiles()` (`:460`)
+Extrae el zip en `MyFiles/Tmp/zip_backup` (lo vacía antes y lo borra si falla o al terminar) y `moveFiles()` (`:490`)
 copia desde ahí: el contenido de `Plugins/` a `Plugins/` y el de `MyFiles/` a `MyFiles/`; si el zip no trae carpeta
-`MyFiles`, copia todo a `MyFiles/`. **No sobrescribe**: si el destino ya existe lo salta (test
-`testRestoreFilesFromZipKeepsExistingFolders`). Por tanto restaura lo que falta, no devuelve los archivos al estado de
-la copia. No restaura `config.php`, `Core/` ni otras carpetas.
+`MyFiles`, copia todo a `MyFiles/`. **Nunca sobrescribe**:
+
+- **`MyFiles`**: `copyMissing()` (`:216`) recorre también las carpetas que ya existen y añade solo los archivos que faltan
+  (tests `testRestoreFilesFromZipKeepsExistingFolders` y `testRestoreFilesFromZipCompletesExistingFolders`). Se saltan
+  `Cache` y `Tmp`, que pueden venir en un zip hecho a mano.
+- **`Plugins`**: un plugin que ya existe se salta entero, para no mezclar archivos de versiones distintas, y se avisa con
+  `restore-files-existing-plugins`. `Backup` sale siempre en ese aviso si está en la copia, porque hace falta para restaurar.
+
+Tampoco sobrescribe `MyFiles/plugins.json`, así que los plugins restaurados quedan desactivados. Por tanto restaura lo
+que falta, no devuelve los archivos al estado de la copia. No restaura `config.php`, `Core/` ni otras carpetas.
 
 ## Qué protege y qué no
 

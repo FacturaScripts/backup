@@ -22,7 +22,7 @@ La carpeta debe llamarse igual que el plugin: **Backup**.
 - [Cómo hacer una copia de seguridad de FacturaScripts](https://facturascripts.com/publicaciones/como-hacer-una-copia-de-seguridad-de-facturascripts)
 - [Copias de seguridad automáticas](https://facturascripts.com/publicaciones/copias-de-seguridad-automaticas)
 - [Migración de datos a otro PC o servidor](https://facturascripts.com/publicaciones/migracion-de-datos-a-otro-pc-o-servidor)
-- [La copia de seguridad ocupa más memoria de la disponible](https://facturascripts.com/publicaciones/la-copia-de-seguridad-ocupa-mas-memoria-de-la-disponible)
+- [Copias de seguridad grandes: memoria, espacio y tamaño](https://facturascripts.com/publicaciones/la-copia-de-seguridad-ocupa-mas-memoria-de-la-disponible)
 - [Error `open_basedir restriction in effect`](https://facturascripts.com/publicaciones/error-open-basedir-restriction-in-effect)
 
 ## Links

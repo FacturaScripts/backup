@@ -9,7 +9,7 @@ Las copias automáticas las lanza la tarea programada del programa (cron), así 
 1. Abre el **menú Administrador** → **Panel de control**.
 2. Entra en la pestaña **Copia de seguridad** (1).
 3. Elige la **Frecuencia** (2): **Diario**, **Semanal** o **Mensual**.
-4. Si es semanal, elige el día de la semana (3). Si es mensual, aparece en su lugar el **Día del mes**.
+4. Si es semanal, elige el día de la semana (3). Si es mensual, aparece en su lugar el **Día del mes**. Si eliges el 29, el 30 o el 31, desde la versión 3.9 del plugin, en los meses que no tienen ese día la copia se hace el último día del mes.
 5. Indica la **Hora** (4), de 0 a 23, en la que se hace la copia. Conviene una hora de poca actividad.
 6. Indica el **Máximo de copias** (5).
 7. Pulsa **Guardar**.
@@ -24,7 +24,7 @@ Si no cambias nada, la copia se hace **cada lunes a las 3:00**.
 
 ## 🗂️ Número máximo de copias
 
-El **Máximo de copias** evita que las copias antiguas llenen el disco. Después de cada copia automática, el programa se queda con las más recientes y borra el resto, y cuenta por separado los archivos `.sql` y los `.zip`. Con un máximo de **0** no se borra ninguna.
+El **Máximo de copias** evita que las copias antiguas llenen el disco. Después de cada copia automática, el programa se queda con las más recientes y borra el resto, y cuenta por separado los archivos `.sql` y los `.zip`. Con un máximo de **0** no se borra ninguna. Desde la versión 3.9 del plugin, si la copia nueva falla tampoco se borra ninguna antigua.
 
 ⚠️ El límite se aplica a todos los archivos `.sql` y `.zip` de la carpeta `MyFiles/Backups`, también a los que hayas creado a mano. Si quieres conservar una copia concreta, descárgala y guárdala fuera del servidor.
 

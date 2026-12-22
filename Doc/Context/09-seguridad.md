@@ -7,7 +7,7 @@ Qué controla el plugin, qué da por supuesto y qué datos sensibles maneja.
 - **Permisos**: la página usa los permisos del controlador. Crear y descargar piden `allowExport`; borrar,
   `allowDelete`; restaurar BD y archivos, `allowImport`; cambiar el charset, `allowUpdate`. Todas las acciones validan el
   token de formulario (`validateFormToken`). Las descargas y el cambio de charset van por GET con `multireqtoken`.
-- **Nombres de archivo**: `getBackupFilePath()` (`Controller/Backup.php:357`) acepta solo nombres simples `sql` o `zip`
+- **Nombres de archivo**: `getBackupFilePath()` (`Controller/Backup.php:382`) acepta solo nombres simples `sql` o `zip`
   en `MyFiles/Backups` (`cfa7ef4`).
 - **Temporales**: `MyFiles/Tmp` con nombre único, no en la raíz de la instalación (`cfa7ef4`, `85c7b1a`).
 - **Datos sensibles que contienen las copias**: el `.sql` lleva toda la BD (usuarios con su hash de contraseña, claves

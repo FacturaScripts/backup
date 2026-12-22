@@ -8,7 +8,7 @@ Cada vez que se ejecuta, el trabajo hace esto, por este orden:
 
 1. Genera una copia de seguridad de la base de datos, un archivo `.sql`.
 2. Genera una copia de seguridad comprimida de los archivos, un archivo `.zip`. Si falla la copia de la base de datos, no se genera la de archivos.
-3. Si hay configurado un número máximo de copias, borra las más antiguas que superen ese límite, tanto los `.sql` como los `.zip`, y deja siempre las más recientes.
+3. Si hay configurado un número máximo de copias, borra las más antiguas que superen ese límite, tanto los `.sql` como los `.zip`, y deja siempre las más recientes. Desde la versión 3.9 del plugin, este paso solo se hace si las dos copias se han creado bien.
 
 Todo el proceso queda registrado en el log del sistema, con el canal `monthly-backup`: la copia creada, los errores al generar el `.sql` o el `.zip` y las copias antiguas borradas.
 

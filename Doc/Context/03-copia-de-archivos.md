@@ -14,10 +14,10 @@
   32 bits (`canUseZipStream`, `:83`) o ZipStream falla, reintenta con `ZipArchive` (`:183`). Un fallo de ZipStream se
   registra como aviso, y uno de ZipArchive como error (`backup-files-error`).
 - **Carpeta** `MyFiles/Backups/`: la crea la primera vez que se necesita. Los nombres válidos son
-  `AAAA-MM-DD_HH-MM-SS.(sql|zip)` (`parseBackupFileName`, `Controller/Backup.php:512`); cualquier otro archivo se
-  ignora en el listado. El listado agrupa por día y por marca de tiempo (`loadBackupFiles`, `:397`); si el `.sql` y el
+  `AAAA-MM-DD_HH-MM-SS.(sql|zip)` (`parseBackupFileName`, `Controller/Backup.php:524`); cualquier otro archivo se
+  ignora en el listado. El listado agrupa por día y por marca de tiempo (`loadBackupFiles`, `:422`); si el `.sql` y el
   `.zip` se crean en segundos distintos, salen en filas distintas.
-- **Descarga y borrado**: solo nombres simples con extensión `sql` o `zip` (`getBackupFilePath`, `:357`; rechaza `/`,
+- **Descarga y borrado**: solo nombres simples con extensión `sql` o `zip` (`getBackupFilePath`, `:382`; rechaza `/`,
   `\` y `..`). La descarga lleva token en la URL (`multireqtoken`) y el nombre descargado lleva el prefijo
   `<db_name>_`.
 - El core sirve `/MyFiles/*` por el controlador `Myfiles` con token por archivo (`SECURITY.md`); el plugin no añade

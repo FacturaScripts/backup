@@ -14,7 +14,7 @@ FacturaScripts, citada en el asunto del commit).
 El formulario de restauración ofrece `admin_action`: sin cambios, cambiar la contraseña del usuario `admin` (o el
 primer administrador) con opción de desactivar el 2FA, o crear un administrador nuevo. Las contraseñas se validan
 (coincidencia, 8 caracteres con letra y número) antes de borrar nada, para no restaurar sin poder acceder
-(`Controller/Backup.php:582-619`). El cambio se aplica tras la restauración (`:668-677`).
+(`Controller/Backup.php:594-631`). El cambio se aplica tras la restauración (`:680-689`).
 
 ## Consecuencias
 

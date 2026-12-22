@@ -20,5 +20,5 @@ que los usuarios abren a diario; el historial no lo explica y es una deducción.
 
 - Ningún código del plugin guarda `latest-backup-date` en caché, así que esa lectura nunca acierta (ver
   [05](05-puntos-delicados.md)).
-- El patrón del nombre es el mismo que `parseBackupFileName` (`Controller/Backup.php:512`), pero aquí no valida fecha ni
+- El patrón del nombre es el mismo que `parseBackupFileName` (`Controller/Backup.php:524`), pero aquí no valida fecha ni
   hora reales.

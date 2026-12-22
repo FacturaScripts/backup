@@ -1,12 +1,12 @@
 # Evolución
 
-Etapas según las 114 commits del historial (2021-06-29 a 2026-11-19). Manda el código actual.
+Etapas según los 124 commits del historial (2021-06-29 a 2026-12-21). Manda el código actual.
 
 ## Etapas
 
 1. **2021-2023, versión mínima** (`c7dd8b6`, `a312049`): un controlador que descarga la BD (con la librería
    `coderatio/simple-backup`) y los archivos. 2022: aviso de que PostgreSQL no estaba soportado (`7514313`), fecha y
-   hora en las descargas (`e8efd17`), comprobación de `pdo_mysql` (`87c224c`). 2023: aviso de memoria insuficiente
+   hora en las descargas (`e8efd17`), comprobación de `pdo_mysql` (`87f8203`). 2023: aviso de memoria insuficiente
    (`f13c97e`, `0bfa017`).
 2. **Junio 2024, restauración** (`f99c1cb` a `f271214`): se restauran también los archivos, se comprueba el charset,
    se borran las tablas antes de importar (`a031d6d`), se aceptan `.sql.gz` (`f0d06d7`), descargas con token y
@@ -31,6 +31,11 @@ Etapas según las 114 commits del historial (2021-06-29 a 2026-11-19). Manda el 
    extracción en `MyFiles/Tmp` (`85c7b1a`), PHP 8.5 en CI (`582795c`), ZipArchive de respaldo y exclusiones
    (`826ca6a`, `e223c4f`, `fab95a1`), arreglo de `stat failed` (`1923021`), versión 3.8 (`242d30e`), claves
    `backup-` (`0fd592d`), CI solo con cambios de código (`7d54905`).
+9. **Noviembre-diciembre 2026, versión 3.9** (`7989fab`): los avisos de restauración y de copia no encontrada nombran el
+   archivo (`87c224c`, `21091ac`), actualizador de traducciones que valida lo descargado (`bdf67a6`), documentación en
+   `Doc/` (`196bfd7`, `4b9eb58`) y versiones del core y de los plugins en la cabecera del `.sql` (`073e4f5`).
+10. **Diciembre 2026, después de la 3.9**: la copia mensual respeta los meses cortos, el límite no borra si falla la copia
+   nueva y la restauración de archivos completa las carpetas de `MyFiles` que ya existen.
 
 ## Partes abandonadas
 

@@ -2,8 +2,8 @@
   "base_url": "https://facturascripts.localhost/",
   "login": true,
   "viewport": {
-    "width": 1280,
-    "height": 800,
+    "width": 1920,
+    "height": 1080,
     "scale": 1
   },
   "redact": {
@@ -26,6 +26,9 @@
         },
         {
           "wait": 1000
+        },
+        {
+          "eval": "document.querySelectorAll('[id^=backup_]').forEach(e => { e.style.paddingTop = '16px'; })"
         }
       ],
       "highlight": [
@@ -34,21 +37,31 @@
           "label": "1"
         },
         {
-          "target": "select[name=\"frequency\"]",
-          "label": "2"
+          "target": "#backup_frequency",
+          "label": "2",
+          "padding": 0
         },
         {
-          "target": "select[name=\"weekly_day\"]",
-          "label": "3"
+          "target": "#backup_weekly_day",
+          "label": "3",
+          "padding": 0
         },
         {
-          "target": "input[name=\"hour\"]",
-          "label": "4"
+          "target": "#backup_hour",
+          "label": "4",
+          "padding": 0
         },
         {
-          "target": "input[name=\"max_backups\"]",
-          "label": "5"
+          "target": "#backup_max_backups",
+          "label": "5",
+          "padding": 0
         }
+      ],
+      "clip": [
+        "nav.navbar",
+        "#SettingsBackup-tab",
+        "#backup_max_backups",
+        "#SettingsBackup button[type=submit]"
       ]
     },
     {
@@ -67,17 +80,28 @@
         },
         {
           "wait": 600
+        },
+        {
+          "eval": "document.querySelectorAll('[id^=backup_]').forEach(e => { e.style.paddingTop = '16px'; })"
         }
       ],
       "highlight": [
         {
-          "target": "select[name=\"frequency\"]",
-          "label": "1"
+          "target": "#backup_frequency",
+          "label": "1",
+          "padding": 0
         },
         {
-          "target": "input[name=\"monthly_day\"]",
-          "label": "2"
+          "target": "#backup_monthly_day",
+          "label": "2",
+          "padding": 0
         }
+      ],
+      "clip": [
+        "nav.navbar",
+        "#SettingsBackup-tab",
+        "#backup_max_backups",
+        "#SettingsBackup button[type=submit]"
       ]
     },
     {
@@ -100,11 +124,21 @@
           "target": "text=Panel de control",
           "label": "2"
         }
+      ],
+      "clip": [
+        "#download-tab",
+        "h1",
+        "#settings > .card"
       ]
     },
     {
       "name": "04-aviso-de-copia-antigua",
-      "url": "ListFacturaCliente"
+      "url": "ListFacturaCliente",
+      "clip": [
+        "nav.navbar",
+        ".alert-warning",
+        "text=Este listado está vacío."
+      ]
     }
   ]
 }

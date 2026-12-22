@@ -10,12 +10,13 @@ Con copias diarias o semanales la carpeta `MyFiles/Backups` crece sin fin (roadm
 
 ## Decisión
 
-`Cron::applyBackupLimit()` (`Cron.php:94`) conserva las `max_backups` copias más recientes de cada extensión (`sql` y
+`Cron::applyBackupLimit()` (`Cron.php:100`) conserva las `max_backups` copias más recientes de cada extensión (`sql` y
 `zip` por separado) ordenando los nombres con `rsort`, y borra el resto con un `info` en el canal `monthly-backup`. Con
 0 no hace nada, y es el valor por defecto. El ajuste está en `XMLView/SettingsBackup.xml`.
 
 ## Consecuencias
 
 - Se aplica a todos los `.sql` y `.zip` de la carpeta, incluidas las copias manuales y las de nombre no válido.
-- Se ejecuta tras cada copia automática aunque esta haya fallado (ver [05](../05-puntos-delicados.md)).
-- Test: `CronApplyBackupLimitTest`.
+- Solo se ejecuta si la copia automática ha creado los dos archivos. Antes también se aplicaba tras un fallo y podía
+  borrar copias buenas sin sustituirlas.
+- Tests: `CronApplyBackupLimitTest` y `CronScheduleTest`.

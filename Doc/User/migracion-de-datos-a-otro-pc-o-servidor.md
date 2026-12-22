@@ -4,6 +4,7 @@ Para llevar los datos del programa a otro PC, servidor o hosting necesitas una *
 
 - Instala el plugin Backup en el sitio de origen y en el de destino, desde el **menú Administrador** → **Plugins**. El plugin necesita la extensión `zip` de PHP.
 - Instala el programa en el nuevo PC, servidor o hosting.
+- Para restaurar necesitas permiso para importar en la pantalla **Copia de seguridad**. Sin él verás un aviso de que no tienes permiso.
 
 ## 📤 Descargar las copias en el sitio de origen
 
@@ -45,7 +46,12 @@ Cuando la base de datos esté restaurada y hayas vuelto a entrar, vuelve a la pe
 
 ![Sección Restaurar archivos con el archivo zip marcado](../Assets/migracion-de-datos-a-otro-pc-o-servidor/04-restaurar-los-archivos.png)
 
-El programa extrae el `.zip` y copia las carpetas de plugins y los archivos de `MyFiles` que **todavía no existen** en el sitio de destino. No sobrescribe nada de lo que ya hay, y no restaura el núcleo del programa ni el archivo `config.php`.
+El programa extrae el `.zip` y copia los plugins y los archivos de `MyFiles` que **todavía no existen** en el sitio de destino. No sobrescribe nada de lo que ya hay, y no restaura el núcleo del programa ni el archivo `config.php`.
+
+- **Archivos de `MyFiles`**: si una carpeta ya existe, se añaden solo los archivos que faltan. En versiones anteriores a la 3.9, esa carpeta se salta entera: actualiza el plugin antes de restaurar.
+- **Plugins**: si un plugin ya está instalado, se deja como está. Desde la versión 3.9 verás el aviso **Estos plugins ya estaban instalados y no se han restaurado**, con sus nombres. Es normal que aparezca el propio plugin Backup.
+
+Los plugins restaurados quedan **desactivados**. Cuando termine, ve al **menú Administrador** → **Plugins** y activa los que usabas. La lista de plugins activos, con su versión, está al principio del archivo `.sql` si lo creaste con la versión 3.9 del plugin o posterior.
 
 ## 💾 Restaurar a mano en un hosting
 
@@ -55,8 +61,7 @@ Si prefieres no usar el plugin, sigue estos pasos:
 2. Descomprime el archivo `.zip` en el nuevo servidor.
 3. Elimina las carpetas `MyFiles/Cache` y `MyFiles/Tmp`.
 4. Edita el archivo `config.php` y cambia los datos de conexión a la base de datos: el servidor nuevo suele tener otra dirección, otro usuario y otra contraseña.
-
-Después abre la dirección de tu web en el navegador.
+5. Abre en el navegador la dirección de tu web terminada en `/deploy`, por ejemplo `https://tudominio.com/deploy`. El programa genera la carpeta `Dinamic`, que no va en la copia: sin ella, la web muestra un error. Cuando veas **Deploy finished**, pulsa **Reload**.
 
 ## 💻 Copiar los datos de un Windows a otro
 
