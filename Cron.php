@@ -19,6 +19,7 @@
 
 namespace FacturaScripts\Plugins\Backup;
 
+use FacturaScripts\Core\Model\CronJob;
 use FacturaScripts\Core\Plugins;
 use FacturaScripts\Core\Template\CronClass;
 use FacturaScripts\Core\Tools;
@@ -44,7 +45,7 @@ class Cron extends CronClass
         $job = $this->job(self::JOB_NAME);
 
         if ($frequency === '1 month') {
-            $job->everyDay($dayOfMonth, $hour);
+            $this->scheduleMonthlyJob($job, (int)$dayOfMonth, (int)$hour, time());
         } elseif ($frequency === '1 week') {
             switch ($dayOfWeek) {
                 case 1:
@@ -86,11 +87,16 @@ class Cron extends CronClass
         }
 
         $job->run(function () {
-            $this->createBackup();
-            $this->applyBackupLimit();
+            // si la copia nueva falla, no borramos las antiguas: podrían ser las únicas válidas
+            if ($this->createBackup()) {
+                $this->applyBackupLimit();
+            }
         });
     }
 
+    /**
+     * Borra las copias más antiguas que superan el máximo configurado, por separado para los .sql y los .zip.
+     */
     protected function applyBackupLimit(): void
     {
         $limit = (int) Tools::settings('backup', 'max_backups', 0);
@@ -122,18 +128,52 @@ class Cron extends CronClass
         }
     }
 
-    protected function createBackup(): void
+    /**
+     * Crea la copia de la base de datos y, si va bien, la de los archivos.
+     *
+     * @return bool true si se han creado las dos copias.
+     */
+    protected function createBackup(): bool
     {
         if (false === BackupSQL::generate(self::JOB_NAME)) {
             Tools::log(self::JOB_NAME)->error('backup-sql-error');
-            return;
+            return false;
         }
 
         if (false === BackupFile::generate(self::JOB_NAME)) {
             Tools::log(self::JOB_NAME)->error('backup-zip-error');
-            return;
+            return false;
         }
 
         Tools::log(self::JOB_NAME)->info('backup-created');
+        return true;
+    }
+
+    /**
+     * Programa el trabajo una vez al mes. Si el mes no tiene el día elegido (29, 30 o 31), usa su último día.
+     * No basta con CronJob::everyDay(), que en esos meses pasa la fecha al mes siguiente y repite la copia.
+     *
+     * @param CronJob $job Trabajo que se programa.
+     * @param int $day Día del mes (1 a 31).
+     * @param int $hour Hora del día (0 a 23).
+     * @param int $now Marca de tiempo actual.
+     */
+    protected function scheduleMonthlyJob(CronJob $job, int $day, int $hour, int $now): void
+    {
+        $day = max(1, $day);
+        $dayThisMonth = min($day, (int)date('t', $now));
+        if ($now >= mktime($hour, 0, 0, (int)date('n', $now), $dayThisMonth, (int)date('Y', $now))) {
+            $job->everyDay($dayThisMonth, $hour);
+            return;
+        }
+
+        // todavía no toca la de este mes: comprobamos si falta la del mes anterior
+        $lastMonth = mktime(0, 0, 0, (int)date('n', $now) - 1, 1, (int)date('Y', $now));
+        $dayLastMonth = min($day, (int)date('t', $lastMonth));
+        $previous = mktime($hour, 0, 0, (int)date('n', $lastMonth), $dayLastMonth, (int)date('Y', $lastMonth));
+        if (empty($job->date) || strtotime($job->date) < $previous) {
+            // está pendiente desde el mes pasado, así que la hacemos hoy
+            $job->everyDayAt(0);
+        }
     }
 }
