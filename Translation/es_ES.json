@@ -48,6 +48,7 @@
     "restore-backup-p": "Si tienes la copia de seguridad de tu base de datos, selecciona el archivo sql y pulsa restaurar",
     "restore-backup-warning": "Advertencia: restaurar los datos de FacturaScripts es como volver al pasado. Se eliminará todo lo que no estuviese en la copia de seguridad, es decir, las facturas que hayas realizado después y no estén en la copia, se perderán.",
     "restore-files": "Restaurar archivos",
+    "restore-files-existing-plugins": "Estos plugins ya estaban instalados y no se han restaurado: %plugins%",
     "restore-files-p": "Si tienes la copia de seguridad de los archivos, selecciona ese archivo zip y pulsa el botón restaurar.",
     "restore-no-admin-found": "No se encontró ningún usuario administrador en la base de datos restaurada.",
     "switch-db-charset": "Cambiar codificación",

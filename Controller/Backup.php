@@ -207,6 +207,31 @@ class Backup extends Controller
 		return false;
 	}
 
+	/**
+	 * Copia un archivo o carpeta sin sobrescribir nada. En las carpetas que ya existen añade solo lo que falta.
+	 *
+	 * @param string $src Ruta de origen.
+	 * @param string $dest Ruta de destino.
+	 */
+	private function copyMissing(string $src, string $dest): void
+	{
+		if (is_file($src)) {
+			if (false === file_exists($dest)) {
+				copy($src, $dest);
+			}
+			return;
+		}
+
+		// si en el destino hay un archivo con el nombre de la carpeta, lo respetamos
+		if (false === is_dir($src) || is_file($dest) || false === Tools::folderCheckOrCreate($dest)) {
+			return;
+		}
+
+		foreach (Tools::folderScan($src) as $file) {
+			$this->copyMissing($src . DIRECTORY_SEPARATOR . $file, $dest . DIRECTORY_SEPARATOR . $file);
+		}
+	}
+
 	private function createAdminUserAfterRestore(string $nick, string $password): void
 	{
 		$user = new User();
@@ -457,55 +482,42 @@ class Backup extends Controller
 		$this->backup_list = $grouped;
 	}
 
+	/**
+	 * Copia a Plugins y MyFiles el contenido extraído de una copia de archivos, sin sobrescribir nada.
+	 *
+	 * @param string $folder Carpeta temporal con el zip extraído.
+	 */
 	private function moveFiles(string $folder): void
 	{
-		// si existe la carpeta Plugins, copiamos los archivos a la carpeta correspondiente
+		// los plugins que ya existen se saltan enteros, para no mezclar archivos de versiones distintas
 		if (is_dir(Tools::folder($folder, 'Plugins'))) {
+			$existing = [];
 			foreach (Tools::folderScan(Tools::folder($folder, 'Plugins')) as $file) {
+				$src = Tools::folder($folder, 'Plugins', $file);
 				$dest = Tools::folder('Plugins', $file);
-				if (file_exists($dest)) {
+				if (is_dir($src) && file_exists($dest)) {
+					$existing[] = $file;
 					continue;
 				}
 
-				$src = Tools::folder($folder, 'Plugins', $file);
-				if (is_dir($src)) {
-					Tools::folderCopy($src, $dest);
-				} elseif (is_file($src)) {
-					copy($src, $dest);
-				}
+				$this->copyMissing($src, $dest);
+			}
+
+			if (!empty($existing)) {
+				Tools::log()->warning('restore-files-existing-plugins', ['%plugins%' => implode(', ', $existing)]);
 			}
 		}
 
-		// si existe la carpeta MyFiles, copiamos los archivos a la carpeta correspondiente
-		if (is_dir(Tools::folder($folder, 'MyFiles'))) {
-			foreach (Tools::folderScan(Tools::folder($folder, 'MyFiles')) as $file) {
-				$dest = Tools::folder('MyFiles', $file);
-				if (file_exists($dest)) {
-					continue;
-				}
-
-				$src = Tools::folder($folder, 'MyFiles', $file);
-				if (is_dir($src)) {
-					Tools::folderCopy($src, $dest);
-				} elseif (is_file($src)) {
-					copy($src, $dest);
-				}
+		// si no existe la carpeta MyFiles en el zip, copiamos todo su contenido a la carpeta MyFiles
+		$myFiles = Tools::folder($folder, 'MyFiles');
+		$source = is_dir($myFiles) ? $myFiles : Tools::folder($folder);
+		foreach (Tools::folderScan($source) as $file) {
+			// la caché y los temporales de otra instalación no se mezclan con los de esta
+			if (in_array($file, ['Cache', 'Tmp'], true)) {
+				continue;
 			}
-		} else {
-			// no existe la carpeta MyFiles en el xip, así que copiamos los archivos a la carpeta MyFiles
-			foreach (Tools::folderScan(Tools::folder($folder)) as $file) {
-				$dest = Tools::folder('MyFiles', $file);
-				if (file_exists($dest)) {
-					continue;
-				}
 
-				$src = Tools::folder($folder, $file);
-				if (is_dir($src)) {
-					Tools::folderCopy($src, $dest);
-				} elseif (is_file($src)) {
-					copy($src, $dest);
-				}
-			}
+			$this->copyMissing($source . DIRECTORY_SEPARATOR . $file, Tools::folder('MyFiles', $file));
 		}
 	}
 

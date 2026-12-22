@@ -19,6 +19,7 @@
 
 namespace FacturaScripts\Test\Plugins;
 
+use FacturaScripts\Core\Base\MiniLog;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Plugins\Backup\Controller\Backup;
 use PHPUnit\Framework\TestCase;
@@ -79,6 +80,28 @@ final class BackupControllerTest extends TestCase
         $this->assertDirectoryDoesNotExist(Tools::folder('MyFiles', 'Tmp', 'zip_backup'));
     }
 
+    /**
+     * En una carpeta de MyFiles que ya existe se añaden los archivos que faltan, también en sus subcarpetas.
+     */
+    public function testRestoreFilesFromZipCompletesExistingFolders(): void
+    {
+        Tools::folderCheckOrCreate(Tools::folder('MyFiles', $this->restoreDir, 'sub'));
+        file_put_contents(Tools::folder('MyFiles', $this->restoreDir, 'file.txt'), 'current');
+        $this->createZip([
+            'MyFiles/' . $this->restoreDir . '/file.txt' => 'restored',
+            'MyFiles/' . $this->restoreDir . '/missing.txt' => 'restored',
+            'MyFiles/' . $this->restoreDir . '/sub/missing.txt' => 'restored',
+            'MyFiles/Cache/' . $this->restoreDir . '.txt' => 'restored',
+        ]);
+
+        $this->assertTrue($this->restoreFilesFromZip($this->zipPath));
+        $folder = Tools::folder('MyFiles', $this->restoreDir) . DIRECTORY_SEPARATOR;
+        $this->assertSame('current', file_get_contents($folder . 'file.txt'));
+        $this->assertSame('restored', file_get_contents($folder . 'missing.txt'));
+        $this->assertSame('restored', file_get_contents($folder . 'sub' . DIRECTORY_SEPARATOR . 'missing.txt'));
+        $this->assertFileDoesNotExist(Tools::folder('MyFiles', 'Cache', $this->restoreDir . '.txt'));
+    }
+
     public function testRestoreFilesFromZipCopiesMissingFolders(): void
     {
         $this->createZip(['MyFiles/' . $this->restoreDir . '/file.txt' => 'restored']);
@@ -106,26 +129,23 @@ final class BackupControllerTest extends TestCase
         $this->assertDirectoryDoesNotExist(Tools::folder('MyFiles', 'Tmp', 'zip_backup'));
     }
 
-    public function testSetConfigConstantUpdatesExistingDefinition(): void
+    /**
+     * Un plugin ya instalado no se mezcla con el de la copia y se avisa de que no se ha restaurado.
+     */
+    public function testRestoreFilesFromZipSkipsInstalledPlugins(): void
     {
-        $config = "<?php\ndefine(\"FS_MYSQL_CHARSET\", \"utf8\");\n";
+        $this->createZip([
+            'MyFiles/' . $this->restoreDir . '/file.txt' => 'restored',
+            'Plugins/Backup/' . $this->restoreDir . '.txt' => 'restored',
+        ]);
 
-        $result = $this->setConfigConstant($config, 'FS_MYSQL_CHARSET', 'utf8mb4');
+        MiniLog::clear();
+        $this->assertTrue($this->restoreFilesFromZip($this->zipPath));
+        $this->assertFileDoesNotExist(Tools::folder('Plugins', 'Backup', $this->restoreDir . '.txt'));
 
-        $this->assertStringContainsString("define('FS_MYSQL_CHARSET', 'utf8mb4');", $result);
-        $this->assertStringNotContainsString('utf8\");', $result);
-    }
-
-    public function testSetConfigConstantAddsMissingDefinition(): void
-    {
-        $config = "<?php\ndefine('FS_DB_TYPE', 'mysql');\n";
-
-        $result = $this->setConfigConstant($config, 'FS_MYSQL_CHARSET', 'utf8mb4');
-
-        $this->assertSame(
-            $config . "define('FS_MYSQL_CHARSET', 'utf8mb4');\n",
-            $result
-        );
+        $warnings = array_column(MiniLog::read('', ['warning']), 'original');
+        $this->assertContains('restore-files-existing-plugins', $warnings);
+        MiniLog::clear();
     }
 
     public function testSetConfigConstantAddsDefinitionBeforeClosingTag(): void
@@ -140,30 +160,26 @@ final class BackupControllerTest extends TestCase
         );
     }
 
-    private function setConfigConstant(string $config, string $name, string $value): string
+    public function testSetConfigConstantAddsMissingDefinition(): void
     {
-        $reflection = new ReflectionClass(Backup::class);
-        $controller = $reflection->newInstanceWithoutConstructor();
-        $method = $reflection->getMethod('setConfigConstant');
-        $method->setAccessible(true);
+        $config = "<?php\ndefine('FS_DB_TYPE', 'mysql');\n";
 
-        return $method->invoke($controller, $config, $name, $value);
+        $result = $this->setConfigConstant($config, 'FS_MYSQL_CHARSET', 'utf8mb4');
+
+        $this->assertSame(
+            $config . "define('FS_MYSQL_CHARSET', 'utf8mb4');\n",
+            $result
+        );
     }
 
-    protected function setUp(): void
+    public function testSetConfigConstantUpdatesExistingDefinition(): void
     {
-        $this->restoreDir = 'BackupControllerTest_' . substr(md5(uniqid('', true)), 0, 8);
-        $this->zipPath = Tools::folder('MyFiles', 'Tmp', $this->restoreDir . '.zip');
-        Tools::folderCheckOrCreate(Tools::folder('MyFiles', 'Tmp'));
-    }
+        $config = "<?php\ndefine(\"FS_MYSQL_CHARSET\", \"utf8\");\n";
 
-    protected function tearDown(): void
-    {
-        Tools::folderDelete(Tools::folder('MyFiles', $this->restoreDir));
-        Tools::folderDelete(Tools::folder('MyFiles', 'Tmp', 'zip_backup'));
-        if (file_exists($this->zipPath)) {
-            unlink($this->zipPath);
-        }
+        $result = $this->setConfigConstant($config, 'FS_MYSQL_CHARSET', 'utf8mb4');
+
+        $this->assertStringContainsString("define('FS_MYSQL_CHARSET', 'utf8mb4');", $result);
+        $this->assertStringNotContainsString('utf8\");', $result);
     }
 
     private function createZip(array $entries): void
@@ -194,5 +210,31 @@ final class BackupControllerTest extends TestCase
         $method->setAccessible(true);
 
         return $method->invoke($controller, $zipPath, basename($zipPath));
+    }
+
+    private function setConfigConstant(string $config, string $name, string $value): string
+    {
+        $reflection = new ReflectionClass(Backup::class);
+        $controller = $reflection->newInstanceWithoutConstructor();
+        $method = $reflection->getMethod('setConfigConstant');
+        $method->setAccessible(true);
+
+        return $method->invoke($controller, $config, $name, $value);
+    }
+
+    protected function setUp(): void
+    {
+        $this->restoreDir = 'BackupControllerTest_' . substr(md5(uniqid('', true)), 0, 8);
+        $this->zipPath = Tools::folder('MyFiles', 'Tmp', $this->restoreDir . '.zip');
+        Tools::folderCheckOrCreate(Tools::folder('MyFiles', 'Tmp'));
+    }
+
+    protected function tearDown(): void
+    {
+        Tools::folderDelete(Tools::folder('MyFiles', $this->restoreDir));
+        Tools::folderDelete(Tools::folder('MyFiles', 'Tmp', 'zip_backup'));
+        if (file_exists($this->zipPath)) {
+            unlink($this->zipPath);
+        }
     }
 }
