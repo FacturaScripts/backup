@@ -10,12 +10,12 @@
             "idpublication": 1988,
             "assets": {
                 "Assets/como-hacer-una-copia-de-seguridad/01-menu-copia-de-seguridad.png": {
-                    "url": "/MyFiles/2026/11/8638_forja_s5jxdpxvcy_01_menu_copia_de_seguridad.png?myft=312bced8fb26a41bda2c7393e76f4e6427d31981b7d3991ad49afe2ed86c1917",
-                    "sha256": "a9c71157bfe9915adc1f88eeacafba3a1c5d33ac9752459089967c953b496f6e"
+                    "url": "/MyFiles/2026/12/10118_forja_6z5vzudwgb_01_menu_copia_de_seguridad.png?myft=2f865bf91449e3ea781df548743825e6ff71ca7181fb946fac67d9ecf327a7d5",
+                    "sha256": "c2a4ac20cba01c04c02e35db403422011e59c3c8ad2843afc9b31e62f3cb167c"
                 },
                 "Assets/como-hacer-una-copia-de-seguridad/02-pestana-descargar.png": {
-                    "url": "/MyFiles/2026/11/8639_forja_jgiztwf3q3_02_pestana_descargar.png?myft=c61c6929d6b33c69dcbd4de896db9a6ef64fa3b618e50cd09f9c4def77f36d5c",
-                    "sha256": "476ec4a56224149c3131fe4016f085e2a5900b079af906773de0a7046c0635fa"
+                    "url": "/MyFiles/2026/12/10119_forja_3vmzatelwq_02_pestana_descargar.png?myft=905ef16c5c98f9ba2b13dc7e84be55d46092e03827953382f17514c7e95e25ca",
+                    "sha256": "62740ed87e9fe70756df8347aed23045a2fa2512928d2259218525edb8464413"
                 }
             }
         },
@@ -29,20 +29,20 @@
             "idpublication": 2127,
             "assets": {
                 "Assets/copias-de-seguridad-automaticas/01-ajustes-en-el-panel-de-control.png": {
-                    "url": "/MyFiles/2026/11/8640_forja_judfw5u8ub_01_ajustes_en_el_panel_de_control.png?myft=dfd7c2cc01c3621b3b56ec2695429a8e3b2e06bec958cc2aee0f7225cd06de6e",
-                    "sha256": "c50f2ec0e93d86421898ccd54a9f93c2eab87b4e93b3dc6272fc5de31e429245"
+                    "url": "/MyFiles/2026/12/10120_forja_fw1eer0mrl_01_ajustes_en_el_panel_de_control.png?myft=15d4daea1efbe3f11ee2ae63080561ad2612a12a314eea6aad0b57fbeda3d8e4",
+                    "sha256": "710634ade5c9c70b2b3f04b4c1b72995871bf3eb91f6b4cc204161480dc336fa"
                 },
                 "Assets/copias-de-seguridad-automaticas/02-frecuencia-mensual.png": {
-                    "url": "/MyFiles/2026/11/8641_forja_adpy8c4jdo_02_frecuencia_mensual.png?myft=c6d78cdc7cbf241587a6e86e8fee717fa74ebc8e10bf204eb034e3e754bcfe06",
-                    "sha256": "91f78a9f2028339709136f6ba64a8c3d6ef75088c93ece1880441b4ba5b4bb3d"
+                    "url": "/MyFiles/2026/12/10121_forja_glaah2jrwd_02_frecuencia_mensual.png?myft=fdfae315604e31c948baa7795586d1d302936cf60b7606c89d8e12ea99af4729",
+                    "sha256": "196769682ee8c5e180c4eb2a777e39cc5c30ec88440bda75dbb46edff038e081"
                 },
                 "Assets/copias-de-seguridad-automaticas/03-resumen-en-la-pantalla-copia-de-seguridad.png": {
-                    "url": "/MyFiles/2026/11/8642_forja_jjl88je5oh_03_resumen_en_la_pantalla_copia_de_seguridad.png?myft=993198bafc3da2ba7634e7c58cea8cb635f33b0b6e330f014eaf962f1a3c2acc",
-                    "sha256": "c337af22580f6582769dd654a1617d5681f0ba6f6f28c2400c3dae641205c3ee"
+                    "url": "/MyFiles/2026/12/10122_forja_d9d3ux7qxj_03_resumen_en_la_pantalla_copia_de_seguridad.png?myft=e62c7cb79ab92ee4928af7ba726a6fe5e3710b89f149ec95628b0d990cc6cef9",
+                    "sha256": "4615144a0d6aed13f9790c76364190608d29dd57c83b9c127296645d95b882fc"
                 },
                 "Assets/copias-de-seguridad-automaticas/04-aviso-de-copia-antigua.png": {
-                    "url": "/MyFiles/2026/11/8643_forja_nz2xjr8shu_04_aviso_de_copia_antigua.png?myft=1141604add17d4fd2c0a9000096145a9fe90e8ea64a49e8981ff036ab5bb3b83",
-                    "sha256": "cd61d1743b9ea09fad404d9a3503271942c7941bc612ff7a4a63c164536d2143"
+                    "url": "/MyFiles/2026/12/10123_forja_gyl3kz4sbt_04_aviso_de_copia_antigua.png?myft=26131e351e550ccf3280f9c245917c0879e2d97a7c1b70bbe60c6bb85b53d965",
+                    "sha256": "38840f55ceedf2ef0c7e587c76eb743a7e227c6014dd19ee16956fc4e4cf5898"
                 }
             }
         },
@@ -57,20 +57,20 @@
             "idpublication": 1297,
             "assets": {
                 "Assets/migracion-de-datos-a-otro-pc-o-servidor/01-descargar-las-copias.png": {
-                    "url": "/MyFiles/2026/11/8644_forja_c2htxz98mq_01_descargar_las_copias.png?myft=83bd99dd32fc481b5b2dfd3c9f29858ac545dda6f6a58f6b4f9ec5faf75929da",
-                    "sha256": "8df6772fbe709488ebff7c2f7f4e09560bf8f6ce18d03ad0fadda68a71c16581"
+                    "url": "/MyFiles/2026/12/10124_forja_gprqvhgnsb_01_descargar_las_copias.png?myft=a066e50053c9fe556dff5888fa486f31d0580988b5afca3de7e2fd9520386a9c",
+                    "sha256": "f5299a9a4d69bdb75baf23f5ed8e5188e203fe2b96ddf8b9c248643ad04c8f82"
                 },
                 "Assets/migracion-de-datos-a-otro-pc-o-servidor/02-restaurar-la-base-de-datos.png": {
-                    "url": "/MyFiles/2026/11/8645_forja_kfya3yc7lo_02_restaurar_la_base_de_datos.png?myft=1d7c738ef5f69119937ea5c1d38bc8ad721458d3c863f957959634ca65ed7a79",
-                    "sha256": "cfb370afd9f13c9e66eff6b175b65763356389ac695782f7805a5f2eaea6233e"
+                    "url": "/MyFiles/2026/12/10125_forja_ub1up6hhip_02_restaurar_la_base_de_datos.png?myft=8935a9278ef2b3d607eb91b99bcf5ad5e316b111048a77b899f086a4a4a31cb3",
+                    "sha256": "bb10b5567810bcc7a8fddd107143a49cfab419fd76be3a91bdb6606fede47b76"
                 },
                 "Assets/migracion-de-datos-a-otro-pc-o-servidor/03-acceso-del-administrador.png": {
-                    "url": "/MyFiles/2026/11/8646_forja_zek5pgof27_03_acceso_del_administrador.png?myft=2b7e82d21527adca8b82f5f2f99b86bc9ce3e592bec406a418ed760621c58658",
-                    "sha256": "7b8e95d8cc2e270a00bb4e7399e1c8d7adbadfd102a54bcfbe74f9b72b2465aa"
+                    "url": "/MyFiles/2026/12/10126_forja_llyhpmoonm_03_acceso_del_administrador.png?myft=a3e7fd3f53b9d55854dc4a436a0fe0f9e005a3c67fdeaa0cf0d503b32d7fb97b",
+                    "sha256": "ceb47619208f1c2465d470262ca2ea9741b00158da9f7131bece436996201e94"
                 },
                 "Assets/migracion-de-datos-a-otro-pc-o-servidor/04-restaurar-los-archivos.png": {
-                    "url": "/MyFiles/2026/11/8647_forja_xpscybj9mh_04_restaurar_los_archivos.png?myft=34c5b9e948f1799771287718ac9b7408a0a943c0bf4b878026eba1cab5586064",
-                    "sha256": "d87705f6c0abed906ae1a384de94a0112ee515ec625359a5db9a89dcf12b70af"
+                    "url": "/MyFiles/2026/12/10127_forja_wxja3gj6ww_04_restaurar_los_archivos.png?myft=a3664214eca54c553eb5d0b6393c22a59557ba9df0b18ba669eb929572967aa6",
+                    "sha256": "cc1c9dec2768b64eefc53b2b8dd9b53458171705535aaa8e5a7a19e71eeb3a77"
                 }
             }
         },
