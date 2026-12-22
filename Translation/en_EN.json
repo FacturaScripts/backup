@@ -9,7 +9,7 @@
     "backup-empty-warning": "The backup was generated empty. Check it before using it.",
     "backup-file-too-big": "The backup file is too large to upload to the server. The maximum size is %size% MB",
     "backup-files-error": "Error compressing the backup files: %error%",
-    "backup-folder-create-error": "The backup folder (MyFiles\/Backups) could not be created. Check the write permissions.",
+    "backup-folder-create-error": "The backup folder (MyFiles/Backups) could not be created. Check the write permissions.",
     "backup-memory-warning": "Warning: the backup takes %size% MB, but you only have %memory% MB of memory available. Insufficient to perform the backup.",
     "backup-port-warning": "The MySQL port should be 3306, but you are using %port%",
     "backup-restore-error": "Error restoring the backup: %error%",

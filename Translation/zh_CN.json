@@ -9,7 +9,7 @@
     "backup-empty-warning": "生成的备份为空。使用前请检查。",
     "backup-file-too-big": "备份文件过大，无法上传到服务器。最大大小为 %size% MB",
     "backup-files-error": "压缩备份文件时出错：%error%",
-    "backup-folder-create-error": "无法创建备份文件夹（MyFiles\/Backups）。请检查写入权限。",
+    "backup-folder-create-error": "无法创建备份文件夹（MyFiles/Backups）。请检查写入权限。",
     "backup-memory-warning": "警告：备份占用 %size% MB，但您只有 %memory% MB 可用内存，不足以执行备份。作为替代，您可以压缩 FacturaScripts 文件夹，这相当于文件的备份。",
     "backup-port-warning": "MySQL 端口应为 3306，但您正在使用 %port%",
     "backup-restore-error": "恢复备份时出错：%error%",

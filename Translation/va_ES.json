@@ -9,7 +9,7 @@
     "backup-empty-warning": "La còpia de seguretat s'ha generat buida. Reviseu-la abans d'utilitzar-la.",
     "backup-file-too-big": "L'arxiu de còpia de seguretat és massa gran per pujar-lo al servidor. La mida màxima és %size% MB",
     "backup-files-error": "Error en comprimir els fitxers de la còpia de seguretat: %error%",
-    "backup-folder-create-error": "No s'ha pogut crear la carpeta de còpies de seguretat (MyFiles\/Backups). Comproveu els permisos d'escriptura.",
+    "backup-folder-create-error": "No s'ha pogut crear la carpeta de còpies de seguretat (MyFiles/Backups). Comproveu els permisos d'escriptura.",
     "backup-memory-warning": "Advertència: la còpia de seguretat ocupa %size% MB, però solament tens %memory% MB de memòria disponible. Insuficient per a realitzar la còpia de seguretat.",
     "backup-port-warning": "El port de MySQL ha de ser el 3306, però estàs utilitzant el %port%",
     "backup-restore-error": "Error en restaurar la còpia de seguretat: %error%",

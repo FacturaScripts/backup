@@ -9,7 +9,7 @@
     "backup-empty-warning": "De back-up is leeg gegenereerd. Controleer deze voordat u de back-up gebruikt.",
     "backup-file-too-big": "Het back-upbestand is te groot om naar de server te uploaden. De maximale grootte is %size% MB",
     "backup-files-error": "Fout bij het comprimeren van de back-upbestanden: %error%",
-    "backup-folder-create-error": "Kan de back-upmap (MyFiles\/Backups) niet aanmaken. Controleer de schrijfrechten.",
+    "backup-folder-create-error": "Kan de back-upmap (MyFiles/Backups) niet aanmaken. Controleer de schrijfrechten.",
     "backup-memory-warning": "Waarschuwing: de back-up neemt %size% MB in beslag, maar u beschikt slechts over %memory% MB RAM. Onvoldoende geheugen om de back-up uit te voeren. U kunt ook de map FacturaScripts comprimeren; dit komt overeen met een kopie van de bestanden.",
     "backup-port-warning": "De MySQL-poort moet 3306 zijn, maar je gebruikt %port%",
     "backup-restore-error": "Fout bij het terugzetten van de back-up: %error%",

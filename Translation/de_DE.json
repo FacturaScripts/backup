@@ -9,7 +9,7 @@
     "backup-empty-warning": "Die Sicherungskopie wurde leer erstellt. Überprüfen Sie sie, bevor Sie sie verwenden.",
     "backup-file-too-big": "Die Sicherungsdatei ist zu groß, um auf den Server hochgeladen zu werden. Die maximale Größe beträgt %size% MB.",
     "backup-files-error": "Fehler beim Komprimieren der Sicherungsdateien: %error%",
-    "backup-folder-create-error": "Der Ordner für Sicherungskopien (MyFiles\/Backups) konnte nicht erstellt werden. Überprüfen Sie die Schreibberechtigungen.",
+    "backup-folder-create-error": "Der Ordner für Sicherungskopien (MyFiles/Backups) konnte nicht erstellt werden. Überprüfen Sie die Schreibberechtigungen.",
     "backup-memory-warning": "Warnung: Das Backup belegt %size% MB, aber Sie haben nur %memory% MB freien Speicherplatz. Nicht genügend Speicherplatz für das Backup vorhanden.",
     "backup-port-warning": "Der MySQL-Port sollte 3306 sein, aber Sie verwenden den %port%.",
     "backup-restore-error": "Fehler beim Wiederherstellen der Sicherungskopie: %error%",

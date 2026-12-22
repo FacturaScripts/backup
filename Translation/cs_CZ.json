@@ -9,7 +9,7 @@
     "backup-empty-warning": "Záloha byla vytvořena prázdná. Před použitím ji zkontrolujte.",
     "backup-file-too-big": "Soubor zálohy je příliš velký pro nahrání na server. Maximální velikost je %size% MB",
     "backup-files-error": "Při komprimaci souborů zálohy došlo k chybě: %error%",
-    "backup-folder-create-error": "Záložní složku (MyFiles\/Backups) se nepodařilo vytvořit. Ověřte oprávnění k zápisu.",
+    "backup-folder-create-error": "Záložní složku (MyFiles/Backups) se nepodařilo vytvořit. Ověřte oprávnění k zápisu.",
     "backup-memory-warning": "Varování: Záloha zabírá %size% MB, ale máte k dispozici pouze %memory% MB paměti. Není dostatečná pro provedení zálohy.",
     "backup-port-warning": "Port MySQL by měl být 3306, ale používáte %port%",
     "backup-restore-error": "Chyba při obnovování zálohy: %error%",

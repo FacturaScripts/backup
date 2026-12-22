@@ -9,7 +9,7 @@
     "backup-empty-warning": "Babeskopia hutsik sortu da. Berrikusi erabili aurretik.",
     "backup-file-too-big": "Segurtasun kopiaren fitxategia handiegia da zerbitzarian igotzeko. Muga-egoera %size% MB da",
     "backup-files-error": "Babeskopiako fitxategiak konprimitzean errorea: %error%",
-    "backup-folder-create-error": "Ezin izan da babeskopien karpeta sortu (MyFiles\/Backups). Egiaztatu idazteko baimenak.",
+    "backup-folder-create-error": "Ezin izan da babeskopien karpeta sortu (MyFiles/Backups). Egiaztatu idazteko baimenak.",
     "backup-memory-warning": "Abisua: babes-kopia %size% MB hartzen du, baina %memory% MB soilik baditu memoria eskuragarri. Eremuan kopia ezinezkoa da.",
     "backup-port-warning": "MySQLren ataria 3306 izan behar da, baina %port% erabiltzen ari zara.",
     "backup-restore-error": "Errorea babeskopia leheneratzean: %error%",

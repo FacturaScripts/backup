@@ -9,7 +9,7 @@
     "backup-empty-warning": "La sauvegarde a été générée vide. Vérifiez-la avant de l’utiliser.",
     "backup-file-too-big": "Le fichier de sauvegarde est trop volumineux pour être téléchargé sur le serveur. La taille maximale est de %size% MB",
     "backup-files-error": "Erreur lors de la compression des fichiers de sauvegarde : %error%",
-    "backup-folder-create-error": "Impossible de créer le dossier des sauvegardes (MyFiles\/Backups). Vérifiez les droits d’écriture.",
+    "backup-folder-create-error": "Impossible de créer le dossier des sauvegardes (MyFiles/Backups). Vérifiez les droits d’écriture.",
     "backup-memory-warning": "Avertissement : la sauvegarde occupe %size% Mo, mais vous disposez uniquement de %memory% Mo de mémoire disponible. Insuffisant pour effectuer la sauvegarde.",
     "backup-port-warning": "Le port MySQL devrait être 3306, mais vous utilisez %port%.",
     "backup-restore-error": "Erreur lors de la restauration de la sauvegarde : %error%",

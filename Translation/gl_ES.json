@@ -9,7 +9,7 @@
     "backup-empty-warning": "A copia de seguridade xerouse baleira. Revísaa antes de usala.",
     "backup-file-too-big": "O arquivo de copia de seguridade é demasiado grande para subilo ao servidor. O tamaño máximo é %size% MB",
     "backup-files-error": "Erro ao comprimir os ficheiros da copia de seguridade: %error%",
-    "backup-folder-create-error": "Non se puido crear o cartafol de copias de seguridade (MyFiles\/Backups). Comproba os permisos de escritura.",
+    "backup-folder-create-error": "Non se puido crear o cartafol de copias de seguridade (MyFiles/Backups). Comproba os permisos de escritura.",
     "backup-memory-warning": "Advertencia: a copia de seguridade ocupa %size% MB, pero só ten %memory% MB de memoria dispoñible. Insuficiente para realizar a copia de seguridade.",
     "backup-port-warning": "O porto de MySQL debe ser o 3306, pero estás usando o %port%",
     "backup-restore-error": "Erro ao restaurar a copia de seguridade: %error%",

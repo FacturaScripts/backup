@@ -9,7 +9,7 @@
     "backup-empty-warning": "A cópia de segurança foi gerada vazia. Verifique-a antes de a utilizar.",
     "backup-file-too-big": "O arquivo de backup é demasiado grande para ser enviado para o servidor. O tamanho máximo é de %size% MB",
     "backup-files-error": "Erro ao comprimir os ficheiros da cópia de segurança: %error%",
-    "backup-folder-create-error": "Não foi possível criar a pasta de cópias de segurança (MyFiles\/Backups). Verifique as permissões de escrita.",
+    "backup-folder-create-error": "Não foi possível criar a pasta de cópias de segurança (MyFiles/Backups). Verifique as permissões de escrita.",
     "backup-memory-warning": "Aviso: o backup ocupa %size% MB, mas só tens %memory% MB de memória disponível. Insuficiente para fazer o backup.",
     "backup-port-warning": "A porta do MySQL deve ser a 3306, mas está a usar a %port%",
     "backup-restore-error": "Erro ao restaurar a cópia de segurança: %error%",

@@ -9,7 +9,7 @@
     "backup-empty-warning": "Kopia zapasowa została wygenerowana jako pusta. Sprawdź ją przed użyciem.",
     "backup-file-too-big": "Plik kopii zapasowej jest zbyt duży, aby go przesłać na serwer. Maksymalny rozmiar to %size% MB",
     "backup-files-error": "Błąd podczas kompresowania plików kopii zapasowej: %error%",
-    "backup-folder-create-error": "Nie można utworzyć folderu kopii zapasowych (MyFiles\/Backups). Sprawdź uprawnienia do zapisu.",
+    "backup-folder-create-error": "Nie można utworzyć folderu kopii zapasowych (MyFiles/Backups). Sprawdź uprawnienia do zapisu.",
     "backup-memory-warning": "Advertencia: la copia de seguridad ocupa %size% MB, pero solamente tienes %memory% MB de memoria disponible. Insuficiente para realizar la copia de seguridad. Como alternativa puedes comprimir la carpeta de FacturaScripts, que es equivalente a una copia de los archivos.",
     "backup-port-warning": "Port MySQL powinien być 3306, ale używasz portu %port%",
     "backup-restore-error": "Błąd podczas przywracania kopii zapasowej: %error%",
